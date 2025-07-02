@@ -32,6 +32,7 @@ public class DashboardController {
             return "redirect:/login";
         }
         model.addAttribute("username", username);
+        model.addAttribute("csrfToken", session.getAttribute("csrfToken"));
         List<Comment> comments = commentService.getAllComments();
         model.addAttribute("comments", comments);
         return "dashboard";

@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.util.UUID;
+
 @Controller
 @RequestMapping("/login")
 public class AuthenticationController {
@@ -44,6 +46,7 @@ public class AuthenticationController {
         User user = insecureAuthenticationService.authenticate(username, password);
         if (user != null) {
             session.setAttribute("username", username);
+            session.setAttribute("csrfToken", UUID.randomUUID().toString());
             return "redirect:/dashboard";
         } else {
             model.addAttribute("error", "Invalid username or password");

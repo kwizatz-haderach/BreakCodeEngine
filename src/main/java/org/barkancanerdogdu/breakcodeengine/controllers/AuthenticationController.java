@@ -32,8 +32,9 @@ public class AuthenticationController {
 
     @PostMapping("/auth")
     public String handleLogin(@RequestParam String username, @RequestParam String password, Model model, HttpSession session) {
-        if (userService.validateUser(username, password)) {
+        if (userService.validateUser(username, password)) {//FIX 1 Uses Hibernate to parameterized username and password
             session.setAttribute("username", username);
+            session.setAttribute("csrfToken", UUID.randomUUID().toString());
             return "redirect:/dashboard";
         } else {
             model.addAttribute("error", "Invalid username or password");
@@ -43,10 +44,9 @@ public class AuthenticationController {
 
     @PostMapping("/insecureauth")
     public String handleInsecureAuth(@RequestParam String username, String password, Model model, HttpSession session) {
-        User user = insecureAuthenticationService.authenticate(username, password);
+        User user = insecureAuthenticationService.authenticate(username, password);//FIXME 1 SQL injection risk, uses direct SQL query
         if (user != null) {
             session.setAttribute("username", username);
-            session.setAttribute("csrfToken", UUID.randomUUID().toString());
             return "redirect:/dashboard";
         } else {
             model.addAttribute("error", "Invalid username or password");
